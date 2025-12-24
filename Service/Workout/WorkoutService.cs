@@ -13,6 +13,12 @@ namespace CRUD01.Service.Workout
         {
             _repo = repo;
         }
+        
+
+        public async Task<List<Models.Workout>> GetWorkoutsByID(int userid)
+        {
+            return await _repo.GetWorkOut(userid);
+        }
         public async Task<Models.Workout> Create(Models.Workout Workout)
         {
             return await _repo.CreateWorkout(Workout);
