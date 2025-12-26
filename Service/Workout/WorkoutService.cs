@@ -17,11 +17,17 @@ namespace CRUD01.Service.Workout
 
         public async Task<List<Models.Workout>> GetWorkoutsByID(int userid)
         {
-            return await _repo.GetWorkOut(userid);
+            return await _repo.GetAllWorkoutOfUser(userid);
         }
+
         public async Task<Models.Workout> Create(Models.Workout Workout)
         {
             return await _repo.CreateWorkout(Workout);
         }
+
+        public async Task<Models.Workout> UpdateWorkoutSet(Models.Workout updatedWorkout)
+        {
+            return await _repo.UpdateWorkout(updatedWorkout);
+        } 
     }
 }

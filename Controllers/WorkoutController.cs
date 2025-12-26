@@ -54,8 +54,16 @@ namespace CRUD01.Controllers
 
         [Authorize(Roles = "User")]
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public async Task<IActionResult> Put(Workout dto)
         {
+            var userId = User.GetUserId();
+
+
+            dto.UserId = userId;
+            var update = await _workoutService.UpdateWorkoutSet(dto);
+
+            return Ok(update);
+
 
         }
 
